@@ -337,7 +337,11 @@
           "x": {
             "field": "Month",
             "type": "temporal",
-            "title": "Month"
+            "title": "Year",
+            "axis": {
+              "format": "%Y",
+              "tickCount": 6
+            }
           },
           "y": {
             "field": "Concentration",
