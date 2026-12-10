@@ -4,12 +4,12 @@
   "hash": "9ae8a886fa04e07a084fe4c0eb6809bf",
   "licenses": [
     {
-      "name": "OGL",
-      "path": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "title": "Open Government Licence"
+      "name": "OGL-UK-2.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/",
+      "title": "Open Government Licence v2.0 (as stated by London Datastore)"
     }
   ],
-  "name": "air-quality",
+  "name": "london-air-quality",
   "profile": "data-package",
   "resources": [
     {
@@ -24,7 +24,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "mediatype": "text/xls",
+      "mediatype": "text/csv",
       "name": "monthly-averages",
       "path": "data/monthly-averages.csv",
       "profile": "tabular-data-resource",
@@ -33,99 +33,117 @@
           {
             "format": "default",
             "name": "Month",
-            "type": "any"
+            "type": "date",
+            "description": "Observation month, represented by its first day."
           },
           {
             "format": "default",
             "name": "London Mean Roadside Nitric Oxide (ug/m3)",
-            "type": "any"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside Nitrogen Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Roadside Oxides of Nitrogen (ug/m3)",
-            "type": "any"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside Ozone (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside PM10 Particulate (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside PM2.5 Particulate (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside Sulphur Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Background Nitric Oxide (ug/m3)",
-            "type": "any"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background Nitrogen Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Background Oxides of Nitrogen (ug/m3)",
-            "type": "any"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background Ozone (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background PM10 Particulate (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Background PM2.5 Particulate (ug/m3)",
-            "type": "any"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background Sulphur Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           }
         ],
         "missingValues": [
           ""
+        ],
+        "primaryKey": [
+          "Month"
         ]
       }
     },
@@ -141,7 +159,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "mediatype": "text/xls",
+      "mediatype": "text/csv",
       "name": "time-of-day-per-month",
       "path": "data/time-of-day-per-month.csv",
       "profile": "tabular-data-resource",
@@ -150,107 +168,205 @@
           {
             "format": "default",
             "name": "Month (text)",
-            "type": "string"
+            "type": "date",
+            "description": "Observation month, represented by its first day."
           },
           {
             "format": "default",
             "name": "GMT",
-            "type": "string"
+            "type": "string",
+            "description": "Hour of day in GMT (HH:MM); average for that hour across the month."
           },
           {
             "format": "default",
             "name": "London Mean Roadside Nitric Oxide (ug/m3)",
-            "type": "string"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside Nitrogen Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Roadside Oxides of Nitrogen (ug/m3)",
-            "type": "string"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside Ozone (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside PM10 Particulate (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside PM2.5 Particulate (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Roadside Sulphur Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Background Nitric Oxide (ug/m3)",
-            "type": "string"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background Nitrogen Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Background Oxides of Nitrogen (ug/m3)",
-            "type": "string"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background Ozone (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background PM10 Particulate (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "format": "default",
             "name": "London Mean Background PM2.5 Particulate (ug/m3)",
-            "type": "any"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           },
           {
             "decimalChar": ".",
             "format": "default",
             "groupChar": "",
             "name": "London Mean Background Sulphur Dioxide (ug/m3)",
-            "type": "number"
+            "type": "number",
+            "description": "Mean concentration in micrograms per cubic metre; blank means unavailable."
           }
         ],
         "missingValues": [
           ""
+        ],
+        "primaryKey": [
+          "Month (text)",
+          "GMT"
         ]
       }
     }
   ],
-  "title": "Air quality"
+  "title": "London air quality, 2008–2018",
+  "description": "Monthly roadside and background air-pollution concentrations in London, plus average hourly profiles for each month. Frozen 2008–2018 data in micrograms per cubic metre, from King’s College London via London Datastore.",
+  "sources": [
+    {
+      "name": "King’s College London / London Datastore",
+      "title": "London Average Air Quality Levels",
+      "path": "https://data.london.gov.uk/dataset/london-average-air-quality-levels"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10"
+  },
+  "status": "structured",
+  "views": [
+    {
+      "name": "monthly-nitrogen-dioxide",
+      "title": "Monthly nitrogen dioxide: roadside and background (µg/m³)",
+      "resources": [
+        "monthly-averages"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 280,
+        "transform": [
+          {
+            "fold": [
+              "London Mean Roadside Nitrogen Dioxide (ug/m3)",
+              "London Mean Background Nitrogen Dioxide (ug/m3)"
+            ],
+            "as": [
+              "Setting",
+              "Concentration"
+            ]
+          },
+          {
+            "calculate": "indexof(datum.Setting, 'Roadside') >= 0 ? 'Roadside' : 'Background'",
+            "as": "Setting label"
+          }
+        ],
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "Month",
+            "type": "temporal",
+            "title": "Month"
+          },
+          "y": {
+            "field": "Concentration",
+            "type": "quantitative",
+            "title": "Nitrogen dioxide (µg/m³)"
+          },
+          "color": {
+            "field": "Setting label",
+            "type": "nominal",
+            "title": "Setting"
+          },
+          "tooltip": [
+            {
+              "field": "Month",
+              "type": "temporal",
+              "format": "%Y-%m"
+            },
+            {
+              "field": "Setting label",
+              "type": "nominal"
+            },
+            {
+              "field": "Concentration",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

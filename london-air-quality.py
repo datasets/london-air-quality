@@ -25,20 +25,23 @@ def tweak_row(row):
 
 def set_format_and_name_air_quality(package: PackageWrapper):
 
-    package.pkg.descriptor['title'] = 'Air quality'
-    package.pkg.descriptor['name'] = 'air-quality'
+    package.pkg.descriptor.update({'name': 'london-air-quality', 'title': 'London air quality, 2008–2018', 'description': 'Monthly roadside and background air-pollution concentrations in London, plus average hourly profiles for each month. Frozen 2008–2018 data in micrograms per cubic metre, from King’s College London via London Datastore.', 'sources': [{'name': 'King’s College London / London Datastore', 'title': 'London Average Air Quality Levels', 'path': 'https://data.london.gov.uk/dataset/london-average-air-quality-levels'}], 'licenses': [{'name': 'OGL-UK-2.0', 'path': 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/', 'title': 'Open Government Licence v2.0 (as stated by London Datastore)'}], 'upkeep': {'mode': 'frozen', 'snapshot': '2026-12-10'}, 'status': 'structured', 'views': [{'name': 'monthly-nitrogen-dioxide', 'title': 'Monthly nitrogen dioxide: roadside and background (µg/m³)', 'resources': ['monthly-averages'], 'specType': 'vega-lite', 'spec': {'$schema': 'https://vega.github.io/schema/vega-lite/v5.json', 'width': 'container', 'height': 280, 'transform': [{'fold': ['London Mean Roadside Nitrogen Dioxide (ug/m3)', 'London Mean Background Nitrogen Dioxide (ug/m3)'], 'as': ['Setting', 'Concentration']}, {'calculate': "indexof(datum.Setting, 'Roadside') >= 0 ? 'Roadside' : 'Background'", 'as': 'Setting label'}], 'mark': 'line', 'encoding': {'x': {'field': 'Month', 'type': 'temporal', 'title': 'Month'}, 'y': {'field': 'Concentration', 'type': 'quantitative', 'title': 'Nitrogen dioxide (µg/m³)'}, 'color': {'field': 'Setting label', 'type': 'nominal', 'title': 'Setting'}, 'tooltip': [{'field': 'Month', 'type': 'temporal', 'format': '%Y-%m'}, {'field': 'Setting label', 'type': 'nominal'}, {'field': 'Concentration', 'type': 'quantitative', 'format': '.1f'}]}}}]})
 
-    package.pkg.descriptor['licenses'] = [{
-        "name": "OGL",
-        "path": 'http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
-        "title": 'Open Government Licence'
-    }]
-
-    package.pkg.descriptor['resources'][0]['path'] = 'data/monthly-averages.csv'
-    package.pkg.descriptor['resources'][0]['name'] = 'monthly-averages'
-
-    package.pkg.descriptor['resources'][1]['path'] = 'data/time-of-day-per-month.csv'
-    package.pkg.descriptor['resources'][1]['name'] = 'time-of-day-per-month'
+    for resource, name in zip(package.pkg.descriptor['resources'], ['monthly-averages', 'time-of-day-per-month']):
+        resource['path'] = 'data/' + name + '.csv'
+        resource['name'] = name
+        resource['mediatype'] = 'text/csv'
+        resource['schema']['primaryKey'] = ['Month'] if name == 'monthly-averages' else ['Month (text)', 'GMT']
+        for field in resource['schema']['fields']:
+            if field['name'].startswith('Month'):
+                field['type'] = 'date'
+                field['format'] = 'default'
+                field['description'] = 'Observation month, represented by its first day.'
+            elif '(ug/m3)' in field['name']:
+                field['type'] = 'number'
+                field['description'] = 'Mean concentration in micrograms per cubic metre; blank means unavailable.'
+            elif field['name'] == 'GMT':
+                field['description'] = 'Hour of day in GMT (HH:MM); average for that hour across the month.'
 
     yield package.pkg
     res_iter = iter(package)

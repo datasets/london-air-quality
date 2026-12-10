@@ -1,38 +1,16 @@
-<a className="gh-badge" href="https://datahub.io/core/london-air-quality"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
-
-This dataset was scraped from [London data](https://data.london.gov.uk/) website.
-
-The data shows roadside and background average readings for Nitric Oxide, Nitrogen Dioxide, Oxides of Nitrogen, Ozone, Particulate Matter (PM10 and PM2.5), and Sulphur Dioxide. Measured in Micrograms per Cubic Meter of Air (ug/m3). The spreadsheet shows which Index level each reading falls in, and contains charts showing pollutant levels by time of day per month.
+Monthly roadside and background air-pollution concentrations in London, with average hourly profiles for each month. This frozen snapshot covers January 2008 to December 2018; it is not a current air-quality feed.
 
 ## Data
-Dataset used for this scraping have been found on [London Average Air Quality Levels](https://data.london.gov.uk/dataset/london-average-air-quality-levels).
- 
-Output data is located in `data` directory, it consists of two `csv` files:
-* `monthly-averages.csv`
-* `time-of-day-per-month.csv`
 
-## Preparation
-You will need Python 3.6 or greater and dataflows library to run the script
+- `data/monthly-averages.csv`: one row per month, with average pollutant concentrations for roadside and background sites.
+- `data/time-of-day-per-month.csv`: one row per month and hour of day in GMT, showing the average concentration for that hour across the month. These are hourly profiles, not individual hourly observations.
 
-To update the data run the process script locally:
+The files cover nitric oxide, nitrogen dioxide, oxides of nitrogen, ozone, PM10, PM2.5 and sulphur dioxide. Concentrations are in micrograms per cubic metre (`ug/m3` in the column names). Blank cells mean unavailable observations, not zero. Month fields use the first day of the month as an ISO date. The chart compares roadside and background nitrogen dioxide from the monthly file.
 
-```
-# Install dataflows
-pip install dataflows
+## Source and licence
 
-# Run the script
-python london-air-quality.py
-```
+Source: King's College London, [London Average Air Quality Levels](https://data.london.gov.uk/dataset/london-average-air-quality-levels), published through London Datastore. The source page identifies the data as [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/); retain that attribution when reusing it. The source catalogue has a later ending date than the frozen files here.
 
-### License
+## Preparation and upkeep
 
-Open Government Licence
-
-> You are encouraged to use and re-use the Information that is available under this licence freely and flexibly, with only a few conditions.
-Using Information under this licence
->Use of copyright and database right material expressly made available under this licence (the 'Information') indicates your acceptance of the terms and conditions below.
-> The Licensor grants you a worldwide, royalty-free, perpetual, non-exclusive licence to use the Information subject to the conditions below.
-> This licence does not affect your freedom under fair dealing or fair use or any other copyright or database right exceptions and limitations.
-
-You may find further information [here](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
-
+Frozen snapshot, recorded 10 December 2026; no automatic refresh is scheduled. The historical extraction script `london-air-quality.py` reads the monthly and time-of-day worksheets of the source workbook using Python and `dataflows`. A new extraction should be checked against the source, validated and recorded as a new snapshot before replacing these files.
