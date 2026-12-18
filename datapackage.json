@@ -291,7 +291,7 @@
     }
   ],
   "title": "London air quality, 2008–2018",
-  "description": "Monthly roadside and background air-pollution concentrations in London, plus average hourly profiles for each month. Frozen 2008–2018 data in micrograms per cubic metre, from King’s College London via London Datastore.",
+  "description": "Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 to 29 µg/m³) and 19% at the roadside (57 to 46). Monthly roadside and background concentrations of the main pollutants, with hourly profiles for each month; a frozen 2008–2018 snapshot from King's College London via London Datastore.",
   "sources": [
     {
       "name": "King’s College London / London Datastore",
@@ -352,7 +352,17 @@
           "color": {
             "field": "Setting label",
             "type": "nominal",
-            "title": "Setting"
+            "title": null,
+            "scale": {
+              "domain": [
+                "Roadside",
+                "Background"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
           },
           "tooltip": [
             {

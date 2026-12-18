@@ -1,4 +1,4 @@
-Monthly roadside and background air-pollution concentrations in London, with average hourly profiles for each month. This frozen snapshot covers January 2008 to December 2018; it is not a current air-quality feed.
+Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 to 29 µg/m³) and 19% at the roadside (57 to 46). Monthly roadside and background air-pollution concentrations in London, with average hourly profiles for each month. This frozen snapshot covers January 2008 to December 2018; it is not a current air-quality feed.
 
 ## Data
 
