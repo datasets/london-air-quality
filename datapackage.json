@@ -307,7 +307,8 @@
   "views": [
     {
       "name": "monthly-nitrogen-dioxide",
-      "title": "Monthly nitrogen dioxide: roadside and background (µg/m³)",
+      "title": "Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air and 19% at the roadside",
+      "description": "Monthly averages in µg/m³.",
       "resources": [
         "monthly-averages"
       ],
