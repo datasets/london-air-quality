@@ -5,7 +5,7 @@ Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 t
 - `data/monthly-averages.csv`: one row per month, with average pollutant concentrations for roadside and background sites.
 - `data/time-of-day-per-month.csv`: one row per month and hour of day in GMT, showing the average concentration for that hour across the month. These are hourly profiles, not individual hourly observations.
 
-The files cover nitric oxide, nitrogen dioxide, oxides of nitrogen, ozone, PM10, PM2.5 and sulphur dioxide. Concentrations are in micrograms per cubic metre (`ug/m3` in the column names). Blank cells mean unavailable observations, not zero. Month fields use the first day of the month as an ISO date. The chart compares roadside and background nitrogen dioxide from the monthly file.
+The files cover nitric oxide, nitrogen dioxide, oxides of nitrogen, ozone, PM10, PM2.5 and sulphur dioxide. Concentrations are in micrograms per cubic metre (`ug/m3` in the column names). Blank cells mean unavailable observations, not zero. A few roadside sulphur dioxide values are slightly below zero in the source and are kept as published. Month fields use the first day of the month as an ISO date. The chart compares roadside and background nitrogen dioxide from the monthly file.
 
 ## Source and licence
 
