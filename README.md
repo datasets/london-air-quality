@@ -1,4 +1,4 @@
-Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 to 29 µg/m³) and 19% at the roadside (57 to 46). Monthly roadside and background air-pollution concentrations in London, with average hourly profiles for each month. This frozen snapshot covers January 2008 to December 2018; it is not a current air-quality feed.
+Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 to 29 µg/m³) and 18% at the roadside (57 to 47). Monthly roadside and background air-pollution concentrations in London, with average hourly profiles for each month, from January 2008 to July 2019. The source stopped updating the series in August 2019, so this is not a current air-quality feed.
 
 ## Data
 
@@ -9,8 +9,10 @@ The files cover nitric oxide, nitrogen dioxide, oxides of nitrogen, ozone, PM10,
 
 ## Source and licence
 
-Source: King's College London, [London Average Air Quality Levels](https://data.london.gov.uk/dataset/london-average-air-quality-levels), published through London Datastore. The source page identifies the data as [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/); retain that attribution when reusing it. The source catalogue has a later ending date than the frozen files here.
+Source: King's College London, [London Average Air Quality Levels](https://data.london.gov.uk/dataset/london-average-air-quality-levels), published through London Datastore. The source page identifies the data as [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/); retain that attribution when reusing it.
 
 ## Preparation and upkeep
 
-Frozen snapshot, recorded 10 December 2026; no automatic refresh is scheduled. The historical extraction script `london-air-quality.py` reads the monthly and time-of-day worksheets of the source workbook using Python and `dataflows`. A new extraction should be checked against the source, validated and recorded as a new snapshot before replacing these files.
+`python scripts/build.py` rebuilds both files from the CSV files on London Datastore. Two month labels in the source's monthly file are corrected: a second "Dec-12" row that sits between November 2013 and January 2014 is December 2013, and the last row, labelled "Aug-19", holds July 2019 (it equals the average of July's hourly rows).
+
+Updated on 26 December 2026 to the source's last edition, which adds January to July 2019, revises some late 2018 values and rounds every value to one decimal. The series has ended, so no automatic refresh is scheduled.

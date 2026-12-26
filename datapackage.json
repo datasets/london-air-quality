@@ -1,7 +1,4 @@
 {
-  "bytes": 840175,
-  "count_of_rows": 3300,
-  "hash": "9ae8a886fa04e07a084fe4c0eb6809bf",
   "licenses": [
     {
       "name": "OGL-UK-2.0",
@@ -18,7 +15,7 @@
         "delimiter": ",",
         "doubleQuote": true,
         "header": true,
-        "lineTerminator": "\r\n",
+        "lineTerminator": "\n",
         "quoteChar": "\"",
         "skipInitialSpace": false
       },
@@ -153,7 +150,7 @@
         "delimiter": ",",
         "doubleQuote": true,
         "header": true,
-        "lineTerminator": "\r\n",
+        "lineTerminator": "\n",
         "quoteChar": "\"",
         "skipInitialSpace": false
       },
@@ -290,8 +287,8 @@
       }
     }
   ],
-  "title": "London air quality, 2008–2018",
-  "description": "Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 to 29 µg/m³) and 19% at the roadside (57 to 46). Monthly roadside and background concentrations of the main pollutants, with hourly profiles for each month; a frozen 2008–2018 snapshot from King's College London via London Datastore.",
+  "title": "London air quality, 2008–2019",
+  "description": "Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 to 29 µg/m³) and 18% at the roadside (57 to 47). Monthly roadside and background concentrations of the main pollutants from January 2008 to July 2019, with hourly profiles for each month, from King's College London via London Datastore, which stopped updating the series in August 2019.",
   "sources": [
     {
       "name": "King’s College London / London Datastore",
@@ -301,14 +298,15 @@
   ],
   "upkeep": {
     "mode": "frozen",
-    "snapshot": "2026-12-10"
+    "snapshot": "2026-12-26",
+    "reason": "London Datastore last updated this series in August 2019."
   },
   "status": "structured",
   "views": [
     {
       "name": "monthly-nitrogen-dioxide",
-      "title": "Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air and 19% at the roadside",
-      "description": "Monthly averages in µg/m³.",
+      "title": "Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air and 18% at the roadside",
+      "description": "Monthly averages in µg/m³, January 2008 to July 2019.",
       "resources": [
         "monthly-averages"
       ],
