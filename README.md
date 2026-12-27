@@ -7,6 +7,8 @@ Between 2008 and 2018 nitrogen dioxide fell 30% in London's background air (41 t
 
 The files cover nitric oxide, nitrogen dioxide, oxides of nitrogen, ozone, PM10, PM2.5 and sulphur dioxide. Concentrations are in micrograms per cubic metre (`ug/m3` in the column names). Blank cells mean unavailable observations, not zero. A few roadside sulphur dioxide values are slightly below zero in the source and are kept as published. Month fields use the first day of the month as an ISO date. The chart compares roadside and background nitrogen dioxide from the monthly file.
 
+Nitric oxide and oxides of nitrogen start in January 2010, not 2008. **Don't compare nitric oxide before and after January 2017.** At the roadside, nitric oxide and nitrogen dioxide add up to oxides of nitrogen in almost every month to December 2016; from January 2017 they do so only if nitric oxide is first multiplied by about 1.53. So the source seems to have changed how it expresses nitric oxide, and much of the fall in the roadside figure, from 99 in 2016 to 53 in 2017, comes from that change. The source gives no note on it. Nitrogen dioxide is not affected.
+
 ## Source and licence
 
 Source: King's College London, [London Average Air Quality Levels](https://data.london.gov.uk/dataset/london-average-air-quality-levels), published through London Datastore. The source page identifies the data as [Open Government Licence v2.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/2/); retain that attribution when reusing it.
